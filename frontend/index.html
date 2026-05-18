@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection AI - Advanced</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>🔍 Deepfake Detection AI</h1>
+                <p>Advanced deepfake and synthetic media detection powered by AI</p>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Status Display -->
+        <div id="apiStatusCard" class="card api-status-card">
+            <div class="section-header">
+                <h2>🌐 API Status</h2>
+                <button id="refreshStatusBtn" class="btn-secondary btn-small">🔄 Refresh</button>
+            </div>
+            <div id="apiStatusContent" class="api-status-content">
+                <div class="status-loading">Loading API status...</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+         <div class="main-content">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="analysis">📊 Analysis</button>
+                <button class="tab-btn" data-tab="history">📜 History</button>
+                <button class="tab-btn" data-tab="statistics">📈 Statistics</button>
+                <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+                <button class="tab-btn" data-tab="help">❓ Help</button>
+            </div>
+
+            <!-- Analysis Tab -->
+            <div class="tab-content active" id="analysis-tab">
+                <!-- Upload Section -->
+                <div class="upload-section card">
+                    <div class="section-header">
+                        <h2>📁 Upload Media</h2>
+                        <span class="subtitle">Upload image or video for analysis</span>
+                    </div>
+
+                    <!-- Media Type Selector -->
+                    <div class="media-type-selector">
+                        <label>
+                            <input type="radio" name="media_type" value="image" checked>
+                            <span>📷 Image</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="media_type" value="video">
+                            <span>🎥 Video</span>
+                        </label>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div id="dropZone" class="drop-zone">
+                        <div class="drop-zone-content">
+                            <div class="drop-icon">📤</div>
+                            <h3>Drag & drop your media here</h3>
+                            <p>or click to select file</p>
+                            <div class="file-types">Supported: JPG, PNG, MP4, AVI, MOV</div>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+
+                    <!-- File Info -->
+                    <div id="fileInfo" class="file-info hidden">
+                        <div class="file-details">
+                            <div id="fileName" class="file-name">📄 File: example.jpg</div>
+                            <div id="fileSize" class="file-size">Size: 2.50 MB</div>
+                        </div>
+                        <div class="file-actions">
+                            <button id="clearBtn" class="btn-secondary hidden">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- Analyze Button -->
+                    <button id="analyzeBtn" class="btn-primary btn-large" disabled>
+                        🚀 Analyze Now
+                    </button>
+                </div>
+
+                <!-- Progress Section -->
+                <div id="progressSection" class="progress-section hidden card">
+                    <div class="section-header">
+                        <h2>⏳ Analysis in Progress</h2>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressPercent">0%</span>
+                            <span id="progressLabel">Initializing...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="results-section hidden">
+                    <!-- Verdict Card -->
+                    <div class="card verdict-card">
+                        <div id="verdictContent" class="verdict-content">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Confidence Scores -->
+                    <div class="card confidence-card">
+                        <h3>Confidence Scores</h3>
+                        <div class="score-container">
+                            <div class="score-item">
+                                <div class="score-label">
+                                    <span>✅ Real</span>
+                                    <span id="realScore">0%</span>
+                                </div>
+                                <div class="score-bar">
+                                    <div id="realBar" class="score-bar-fill real"></div>
+                                </div>
+                            </div>
+                            <div class="score-item">
+                                <div class="score-label">
+                                    <span>❌ Fake</span>
+                                    <span id="fakeScore">0%</span>
+                                </div>
+                                <div class="score-bar">
+                                    <div id="fakeBar" class="score-bar-fill fake"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis -->
+                    <div class="card detailed-analysis">
+                        <div id="detailedAnalysis">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Recommendation -->
+                    <div class="card recommendation-card">
+                        <h3>📋 Recommendation</h3>
+                        <div id="recommendationText" class="recommendation-text">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="result-actions">
+                        <button id="downloadReportBtn" class="btn-secondary">
+                            📥 Download Report
+                        </button>
+                        <button id="newAnalysisBtn" class="btn-primary">
+                            🔄 New Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error Section -->
+                <div id="errorSection" class="error-section hidden card">
+                    <div class="error-header">
+                        <h3>⚠️ Error</h3>
+                    </div>
+                    <div id="errorMessage" class="error-message"></div>
+                    <button id="retryBtn" class="btn-primary">Retry</button>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="history-tab">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>📜 Analysis History</h2>
+                        <button id="clearHistoryBtn" class="btn-secondary btn-small">Clear All</button>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <div class="empty-state">
+                            <p>No analysis history yet. Start by analyzing some media!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div class="tab-content" id="statistics-tab">
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-value" id="totalAnalyses">0</div>
+                        <div class="stat-label">Total Analyses</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-value" id="detectedFakes">0</div>
+                        <div class="stat-label">Deepfakes Detected</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-value" id="detectionRate">0%</div>
+                        <div class="stat-label">Detection Rate</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-value" id="avgConfidence">0%</div>
+                        <div class="stat-label">Avg Confidence</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settings-tab">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>⚙️ Settings</h2>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Display Options</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="autoScroll" checked>
+                                Auto Scroll to Results
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="showDetails" checked>
+                                Show Detailed Analysis
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Storage</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="storeHistory" checked>
+                                Store Analysis History
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+                </div>
+            </div>
+
+            <!-- Help Tab -->
+            <div class="tab-content" id="help-tab">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>❓ Help & Documentation</h2>
+                    </div>
+
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h3>How to Use</h3>
+                            <ol>
+                                <li>Select media type (Image or Video)</li>
+                                <li>Drag & drop or click to upload a file</li>
+                                <li>Click "Analyze Now" to start detection</li>
+                                <li>View results and detailed analysis</li>
+                                <li>Download report or check history</li>
+                            </ol>
+                        </div>
+
+                        <div class="help-section">
+                            <h3>Understanding Results</h3>
+                            <ul>
+                                <li><strong>Verdict:</strong> Overall determination (REAL or FAKE)</li>
+                                <li><strong>Confidence:</strong> How confident the model is</li>
+                                <li><strong>Real Score:</strong> Probability the media is authentic</li>
+                                <li><strong>Fake Score:</strong> Probability the media is synthetic</li>
+                                <li><strong>Face Count:</strong> Number of faces detected</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-section">
+                            <h3>Supported Formats</h3>
+                            <p><strong>Images:</strong> JPG, PNG, BMP, GIF</p>
+                            <p><strong>Videos:</strong> MP4, AVI, MOV, MKV</p>
+                            <p><strong>Max File:</strong> 100 MB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
